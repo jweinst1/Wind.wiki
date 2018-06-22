@@ -17,6 +17,16 @@ static unsigned char* WindData_B1_PTR = WindData_B1;
 ```
 And the state maintainer:
 
-```
+```c
 static int WindData_ACTIVE_B = 1;
 ```
+
+In all of the reading and writing methods for the buffers, `WindData_ACTIVE_B` essentially routes the calls to the respective buffer. After each transformation call, the buffers rotate, via this call
+
+```c
+void WindData_active_switch(void)
+{
+        WindData_ACTIVE_B = !WindData_ACTIVE_B;
+}
+```
+
