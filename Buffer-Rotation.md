@@ -1,3 +1,5 @@
+![rotation](https://github.com/jweinst1/Wind/blob/master/images/WindRot.jpg)
+
 ## Intro
 
 In order for `Wind` to continuously transform and flow data without new allocation or deallocation, it needs to rotate and swap buffers. There are two main buffers, the active, and inactive buffers. They are held as static arrays in `WindData.c`, and controlled with a boolean value that determines which buffer is the active and which is the inactive one.
